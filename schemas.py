@@ -1,0 +1,15 @@
+# schemas.py
+from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime
+from sqlalchemy.sql import func
+from database import Base
+
+class Expense(Base):
+    __tablename__ = "expenses"
+
+    id          = Column(Integer, primary_key=True, index=True)
+    title       = Column(String(100), nullable=False)
+    amount      = Column(Float, nullable=False)
+    category    = Column(String(100), nullable=False)  # food, rent, transport etc
+    description = Column(String(200), nullable=True)
+    date        = Column(String(10), nullable=False)
+    created_at  = Column(DateTime, server_default=func.now())
